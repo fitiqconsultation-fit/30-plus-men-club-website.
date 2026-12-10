@@ -30,6 +30,7 @@ body{font-variant-numeric:lining-nums}
 .tl{list-style:none;margin:0;padding:36px 32px 32px;background:#FFFFFF;border:1px solid #E4DDD0;border-radius:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative;overflow:hidden}.tl::before{content:'';position:absolute;left:58px;right:32px;top:62px;height:3px;background:#EFE8DC;border-radius:2px}.tl-fill{position:absolute;left:58px;top:62px;height:3px;width:0;background:#F5A524;border-radius:2px;transition:width 1.8s ease}.tl.in .tl-fill{width:calc(100% - 90px)}.tl-run{position:absolute;top:57px;left:58px;width:13px;height:13px;border-radius:50%;background:#B4530B;box-shadow:0 0 0 5px rgba(245,165,36,.25);opacity:0}.tl.in .tl-run{animation:tlrun 5s linear 1.9s infinite}@keyframes tlrun{0%{left:58px;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 45px);opacity:0}}.tl-step{position:relative;padding-top:78px;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.tl.in .tl-step{opacity:1;transform:none}.tl.in .tl-step:nth-of-type(2){transition-delay:.35s}.tl.in .tl-step:nth-of-type(3){transition-delay:.7s}.tl.in .tl-step:nth-of-type(4){transition-delay:1.05s}.tl-dot{position:absolute;top:0;left:0;width:54px;height:54px;border-radius:50%;background:#FFF7E8;box-shadow:0 0 0 3px #F5A524,0 8px 18px -8px rgba(180,83,11,.6);display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;z-index:1;animation:tlbob 3.2s ease-in-out infinite}.tl-step:nth-of-type(2) .tl-dot{animation-delay:.4s}.tl-step:nth-of-type(3) .tl-dot{animation-delay:.8s}.tl-step:nth-of-type(4) .tl-dot{animation-delay:1.2s}@keyframes tlbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.tl-when{margin:0 0 6px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:34px;line-height:1.05;color:#B4530B}@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.tl::before,.tl-fill,.tl-run{display:none}}@media(max-width:560px){.tl{grid-template-columns:1fr;padding:24px 20px}}@media (prefers-reduced-motion:reduce){.tl-step{opacity:1;transform:none}.tl-fill{width:calc(100% - 90px)}}
 .plates{list-style:none;margin:0;padding:20px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative}.plates::before{content:'';position:absolute;left:6%;right:6%;top:calc(20px + 8.5vw);border-top:2px dashed #CFC6B6;z-index:0}@media(min-width:1200px){.plates::before{top:calc(20px + 100px)}}.plate{position:relative;z-index:1;text-align:center}.plate:nth-child(even){margin-top:48px}.plate img{width:100%;max-width:260px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;display:block;margin:0 auto;transform:rotate(var(--r));box-shadow:0 22px 34px -14px rgba(40,30,15,.45),0 0 0 6px #FFFFFF;transition:transform .35s ease}.plate:hover img{transform:rotate(0) scale(1.04)}.plate-meal{margin:22px 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:28px;line-height:1.1;color:#B4530B}.plate-cap{margin:18px auto 0;max-width:230px;font-size:15px;line-height:1.5;color:#2A2B30}@media(max-width:820px){.plates{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.plates::before{display:none}.plate:nth-child(even){margin-top:40px}}
 .plates-ends{display:flex;justify-content:space-between;margin:36px 6% 0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:26px;color:#B4530B}.plates-ends span:last-child::before{content:'';display:inline-block;width:0}.plates-ends span:first-child::after{content:' →';color:#CFC6B6}.plates-ends span:last-child::after{content:''}@media(max-width:820px){.plates{grid-template-columns:repeat(2,minmax(0,1fr))}.plates-ends{margin:28px 0 0;font-size:22px}}
+.chat-fab{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:28px;background:#1FA855;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}.chat-fab:hover{background:#178A45;color:#FFFFFF}@media(max-width:600px){.chat-fab{width:56px;padding:0;justify-content:center}.chat-fab-label{display:none}}
 @media (max-width:700px){header{position:static}.nav{padding:12px 16px!important;gap:10px!important}.nav nav{gap:2px 16px!important}.nav a{font-size:14px;padding:8px 0}.nav nav .btn{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -173,12 +174,7 @@ body{font-variant-numeric:lining-nums}
 </section>
 
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px">
-<div style="border-top: 1px solid #DAD2C3; padding-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
-<p style="margin: 0; font-size: 18px; color: #2A2B30; max-width: 620px; line-height: 1.5">Not sure which program fits you? Message me on WhatsApp at <a href="https://wa.me/917799123436" style="color: #17181C; font-weight: 600">+91 77991 23436</a>.</p>
-<a class="btn btn-p" href="https://wa.me/917799123436" target="_blank" rel="noopener">Chat on WhatsApp</a>
-</div>
-</section>
+
 
 </main>
 <main class="page" id="page-about" hidden>
@@ -210,12 +206,7 @@ body{font-variant-numeric:lining-nums}
 </section>
 
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px">
-<div style="border-top: 1px solid #DAD2C3; padding-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
-<p style="margin: 0; font-size: 18px; color: #2A2B30; max-width: 620px; line-height: 1.5">Not sure which program fits you? Message me on WhatsApp at <a href="https://wa.me/917799123436" style="color: #17181C; font-weight: 600">+91 77991 23436</a>.</p>
-<a class="btn btn-p" href="https://wa.me/917799123436" target="_blank" rel="noopener">Chat on WhatsApp</a>
-</div>
-</section>
+
 
 </main>
 <main class="page" id="page-transformations" hidden>
@@ -227,12 +218,7 @@ body{font-variant-numeric:lining-nums}
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px"><article style="background: #FFFFFF; border: 1px solid #E4DDD0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><figure style="margin: 0; position: relative"><img src="img/transformation-1-before.jpg" alt="Client before the program: side view in a gym, belly visible" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; border-radius: 12px; display: block; background: #ECE6DB"><figcaption style="position: absolute; top: 12px; left: 12px; background: #17181C; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: .12em; padding: 6px 10px; border-radius: 4px">BEFORE</figcaption></figure><figure style="margin: 0; position: relative"><img src="img/transformation-1-after.jpg" alt="The same client after the program: leaner, standing in a gym" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; border-radius: 12px; display: block; background: #ECE6DB"><figcaption style="position: absolute; top: 12px; left: 12px; background: #17181C; color: #F5A524; font-size: 12px; font-weight: 700; letter-spacing: .12em; padding: 6px 10px; border-radius: 4px">AFTER</figcaption></figure></div><p style="margin: 0 4px 4px; color: #4E4F57; font-size: 15px; line-height: 1.6">A club member before and after his program: steady training, a diet built around his routine, and regular check-ins.</p></article><article style="background: #FFFFFF; border: 1px solid #E4DDD0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><figure style="margin: 0; position: relative"><img src="img/transformation-2-before.jpg" alt="Client before the program: flexing at home, belly visible" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; border-radius: 12px; display: block; background: #ECE6DB"><figcaption style="position: absolute; top: 12px; left: 12px; background: #17181C; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: .12em; padding: 6px 10px; border-radius: 4px">BEFORE</figcaption></figure><figure style="margin: 0; position: relative"><img src="img/transformation-2-after.jpg" alt="The same client after the program: leaner, flexing in a gym" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; border-radius: 12px; display: block; background: #ECE6DB"><figcaption style="position: absolute; top: 12px; left: 12px; background: #17181C; color: #F5A524; font-size: 12px; font-weight: 700; letter-spacing: .12em; padding: 6px 10px; border-radius: 4px">AFTER</figcaption></figure></div><p style="margin: 0 4px 4px; color: #4E4F57; font-size: 15px; line-height: 1.6">Another member before and after joining the club: leaner, stronger and more confident.</p></article></section>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px">
-<div style="border-top: 1px solid #DAD2C3; padding-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
-<p style="margin: 0; font-size: 18px; color: #2A2B30; max-width: 620px; line-height: 1.5">Not sure which program fits you? Message me on WhatsApp at <a href="https://wa.me/917799123436" style="color: #17181C; font-weight: 600">+91 77991 23436</a>.</p>
-<a class="btn btn-p" href="https://wa.me/917799123436" target="_blank" rel="noopener">Chat on WhatsApp</a>
-</div>
-</section>
+
 
 </main>
 <main class="page" id="page-programs" hidden>
@@ -443,6 +429,10 @@ body{font-variant-numeric:lining-nums}
 </div>
 </footer>
 </div>
+<a class="chat-fab" href="https://wa.me/917799123436" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"></path></svg>
+<span class="chat-fab-label">Chat with us</span>
+</a>
 <script>
 {
   const ids=["home","about","transformations","programs","contact"];
