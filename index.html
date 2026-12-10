@@ -459,10 +459,10 @@ body{font-variant-numeric:lining-nums}
   const SHEET_URL="https://script.google.com/macros/s/AKfycbxK32G1fXPRugv0lJXpeDntzyNtpbdpm9uGDsUmuyg-UUmB5COU4hrWxCcw1KkqCLzs/exec";
   // Paste your Razorpay payment links here. Until a link is added, its button opens the Contact page.
   const PAY_LINKS={
-    trainer_full:"",      // ₹50,000 – 3 Months with Trainer, full payment
-    trainer_monthly:"",   // ₹16,667 – 3 Months with Trainer, 1st instalment
-    consult_full:"",      // ₹25,000 – Consultation + Workout Plan, full payment
-    consult_monthly:""    // ₹8,334 – Consultation + Workout Plan, 1st instalment
+    trainer_full:"https://rzp.io/rzp/oUiN7MRh",      // ₹50,000 – 3 Months with Trainer, full payment
+    trainer_monthly:"https://rzp.io/rzp/RBsLOMHI",   // ₹16,667 – 3 Months with Trainer, 1st instalment
+    consult_full:"https://rzp.io/rzp/JBDBvEV",      // ₹25,000 – Consultation + Workout Plan, full payment
+    consult_monthly:"https://rzp.io/rzp/rLGlkFpT"    // ₹8,334 – Consultation + Workout Plan, 1st instalment
   };
   for(const a of document.querySelectorAll("a.pay")){
     const link=PAY_LINKS[a.dataset.pay];
