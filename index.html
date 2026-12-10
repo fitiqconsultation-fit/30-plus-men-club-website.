@@ -386,8 +386,8 @@ body{font-variant-numeric:lining-nums}
 <div id="sent" hidden>
 <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding: 40px 0">
 <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B4530B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m8 12 3 3 5-6"></path></svg>
-<h2 style="margin: 0; font-size: 34px">Almost done!</h2>
-<p style="margin: 0; color: #4E4F57; line-height: 1.6">Tap the button below to send your answers to us on WhatsApp (+91 77991 23436). We’ll get back to you soon.</p>
+<h2 id="sent-title" style="margin: 0; font-size: 34px">Almost done!</h2>
+<p id="sent-text" style="margin: 0; color: #4E4F57; line-height: 1.6">Tap the button below to send your answers to us on WhatsApp (+91 77991 23436). We’ll get back to you soon.</p>
 <a id="wa" class="btn btn-p" href="https://wa.me/917799123436" target="_blank" rel="noopener">Open WhatsApp</a>
 <button type="button" id="again" style="min-height: 44px; background: none; border: none; color: #B4530B; font: inherit; font-weight: 600; padding: 0; cursor: pointer">Send another message</button>
 </div>
@@ -463,6 +463,8 @@ body{font-variant-numeric:lining-nums}
     }else{tl.classList.add("in");}
   }
 
+  // Google Sheet web app URL (Apps Script). Paste it here once deployed.
+  const SHEET_URL="";
   // Paste your Razorpay payment links here. Until a link is added, its button opens the Contact page.
   const PAY_LINKS={
     trainer_full:"",      // ₹50,000 – 3 Months with Trainer, full payment
@@ -482,6 +484,15 @@ body{font-variant-numeric:lining-nums}
     const lines=["Hi, I'd like to join 30 Plus Men Club."];
     for(const el of form.elements){ if(el.name && el.value.trim()) lines.push(el.name+": "+el.value.trim()); }
     document.getElementById("wa").href="https://wa.me/917799123436?text="+encodeURIComponent(lines.join("\n"));
+    // Save the enquiry to the "30 Plus Men's Club – Leads" Google Sheet
+    if(SHEET_URL){
+      const data=new URLSearchParams();
+      for(const el of form.elements){ if(el.name) data.append(el.name, el.value.trim()); }
+      data.append("Page", location.href);
+      try{ fetch(SHEET_URL,{method:"POST",mode:"no-cors",keepalive:true,body:data}); }catch(err){}
+      document.getElementById("sent-title").textContent="Thank you!";
+      document.getElementById("sent-text").textContent="We’ve received your details and will call you at the time you picked. Want a faster reply? Send them to us on WhatsApp too.";
+    }
     wrap.hidden=true;sent.hidden=false;
   });
   document.getElementById("again").addEventListener("click",()=>{form.reset();sent.hidden=true;wrap.hidden=false;});
