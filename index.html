@@ -27,7 +27,7 @@ body{font-variant-numeric:lining-nums}
 .facts{display:flex;flex-wrap:wrap;gap:0;margin:8px 0 0;padding:20px 0 0;list-style:none;border-top:1px solid #DAD2C3}.facts li{flex:1 1 150px;padding:0 16px 8px 0;font-size:14px;line-height:1.45;color:#4E4F57}.facts strong{display:block;font-size:15px;color:#17181C}
 @media(min-width:900px){.contact-info{position:sticky;top:110px}}
 .sched{grid-template-columns:150px minmax(0,1fr)}@media(max-width:600px){.sched{grid-template-columns:96px minmax(0,1fr);gap:12px!important}}
-.tl{list-style:none;margin:0;padding:36px 32px 32px;background:#FFFFFF;border:1px solid #E4DDD0;border-radius:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}.tl::before{content:'';position:absolute;left:32px;right:32px;top:44px;height:2px;background:#E4DDD0}.tl-step{position:relative;padding-top:30px}.tl-dot{position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:#F5A524;border:4px solid #FFFFFF;box-shadow:0 0 0 2px #F5A524}.tl-when{margin:0 0 6px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:34px;line-height:1.05;color:#B4530B}@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.tl::before{display:none}}@media(max-width:560px){.tl{grid-template-columns:1fr;padding:24px 20px}}
+.tl{list-style:none;margin:0;padding:36px 32px 32px;background:#FFFFFF;border:1px solid #E4DDD0;border-radius:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative;overflow:hidden}.tl::before{content:'';position:absolute;left:58px;right:32px;top:62px;height:3px;background:#EFE8DC;border-radius:2px}.tl-fill{position:absolute;left:58px;top:62px;height:3px;width:0;background:#F5A524;border-radius:2px;transition:width 1.8s ease}.tl.in .tl-fill{width:calc(100% - 90px)}.tl-run{position:absolute;top:57px;left:58px;width:13px;height:13px;border-radius:50%;background:#B4530B;box-shadow:0 0 0 5px rgba(245,165,36,.25);opacity:0}.tl.in .tl-run{animation:tlrun 5s linear 1.9s infinite}@keyframes tlrun{0%{left:58px;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 45px);opacity:0}}.tl-step{position:relative;padding-top:78px;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.tl.in .tl-step{opacity:1;transform:none}.tl.in .tl-step:nth-of-type(2){transition-delay:.35s}.tl.in .tl-step:nth-of-type(3){transition-delay:.7s}.tl.in .tl-step:nth-of-type(4){transition-delay:1.05s}.tl-dot{position:absolute;top:0;left:0;width:54px;height:54px;border-radius:50%;background:#FFF7E8;box-shadow:0 0 0 3px #F5A524,0 8px 18px -8px rgba(180,83,11,.6);display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;z-index:1;animation:tlbob 3.2s ease-in-out infinite}.tl-step:nth-of-type(2) .tl-dot{animation-delay:.4s}.tl-step:nth-of-type(3) .tl-dot{animation-delay:.8s}.tl-step:nth-of-type(4) .tl-dot{animation-delay:1.2s}@keyframes tlbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.tl-when{margin:0 0 6px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:34px;line-height:1.05;color:#B4530B}@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.tl::before,.tl-fill,.tl-run{display:none}}@media(max-width:560px){.tl{grid-template-columns:1fr;padding:24px 20px}}@media (prefers-reduced-motion:reduce){.tl-step{opacity:1;transform:none}.tl-fill{width:calc(100% - 90px)}}
 .plates{list-style:none;margin:0;padding:20px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative}.plates::before{content:'';position:absolute;left:6%;right:6%;top:calc(20px + 8.5vw);border-top:2px dashed #CFC6B6;z-index:0}@media(min-width:1200px){.plates::before{top:calc(20px + 100px)}}.plate{position:relative;z-index:1;text-align:center}.plate:nth-child(even){margin-top:48px}.plate img{width:100%;max-width:260px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;display:block;margin:0 auto;transform:rotate(var(--r));box-shadow:0 22px 34px -14px rgba(40,30,15,.45),0 0 0 6px #FFFFFF;transition:transform .35s ease}.plate:hover img{transform:rotate(0) scale(1.04)}.plate-meal{margin:22px 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:28px;line-height:1.1;color:#B4530B}.plate-cap{margin:18px auto 0;max-width:230px;font-size:15px;line-height:1.5;color:#2A2B30}@media(max-width:820px){.plates{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.plates::before{display:none}.plate:nth-child(even){margin-top:40px}}
 .plates-ends{display:flex;justify-content:space-between;margin:36px 6% 0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:26px;color:#B4530B}.plates-ends span:last-child::before{content:'';display:inline-block;width:0}.plates-ends span:first-child::after{content:' →';color:#CFC6B6}.plates-ends span:last-child::after{content:''}@media(max-width:820px){.plates{grid-template-columns:repeat(2,minmax(0,1fr))}.plates-ends{margin:28px 0 0;font-size:22px}}
 @media (max-width:700px){header{position:static}.nav{padding:12px 16px!important;gap:10px!important}.nav nav{gap:2px 16px!important}.nav a{font-size:14px;padding:8px 0}.nav nav .btn{display:none}}
@@ -77,23 +77,23 @@ body{font-variant-numeric:lining-nums}
 </div>
 <a class="btn btn-g" href="#programs">See what each program includes</a>
 </div>
-<ol class="tl"><li class="tl-step">
-<span class="tl-dot" aria-hidden="true"></span>
+<ol class="tl"><span class="tl-fill" aria-hidden="true"></span><span class="tl-run" aria-hidden="true"></span><li class="tl-step">
+<span class="tl-dot" aria-hidden="true">📋</span>
 <p class="tl-when">Day 1</p>
 <h3 style="margin: 0 0 8px; font-size: 26px; line-height: 1.15">Diet consultation</h3>
 <p style="margin: 0; color: #4E4F57; font-size: 16px; line-height: 1.6">A one-on-one call about your routine, food habits, health and goals, before anything is planned.</p>
 </li><li class="tl-step">
-<span class="tl-dot" aria-hidden="true"></span>
+<span class="tl-dot" aria-hidden="true">🥗</span>
 <p class="tl-when">Every day</p>
 <h3 style="margin: 0 0 8px; font-size: 26px; line-height: 1.15">Your personal diet plan</h3>
 <p style="margin: 0; color: #4E4F57; font-size: 16px; line-height: 1.6">Meals planned around the food you already eat at home and at work. No crash diets.</p>
 </li><li class="tl-step">
-<span class="tl-dot" aria-hidden="true"></span>
+<span class="tl-dot" aria-hidden="true">🏋️</span>
 <p class="tl-when">3× a week</p>
 <h3 style="margin: 0 0 8px; font-size: 26px; line-height: 1.15">Training</h3>
 <p style="margin: 0; color: #4E4F57; font-size: 16px; line-height: 1.6">Live online sessions with your trainer on the trainer plan, or your own workout plan on the consultation plan.</p>
 </li><li class="tl-step">
-<span class="tl-dot" aria-hidden="true"></span>
+<span class="tl-dot" aria-hidden="true">📈</span>
 <p class="tl-when">Every week</p>
 <h3 style="margin: 0 0 8px; font-size: 26px; line-height: 1.15">Progress call</h3>
 <p style="margin: 0; color: #4E4F57; font-size: 16px; line-height: 1.6">We review your weight, food and energy, and adjust your diet and training for the next week.</p>
@@ -443,6 +443,14 @@ body{font-variant-numeric:lining-nums}
     window.scrollTo(0,0);
   };
   addEventListener("hashchange",show);show();
+  const tl=document.querySelector(".tl");
+  if(tl){
+    if("IntersectionObserver" in window){
+      const tlObs=new IntersectionObserver(es=>{for(const en of es){if(en.isIntersecting){tl.classList.add("in");tlObs.disconnect();}}},{threshold:.3});
+      tlObs.observe(tl);
+    }else{tl.classList.add("in");}
+  }
+
   // Paste your Razorpay payment links here. Until a link is added, its button opens the Contact page.
   const PAY_LINKS={
     trainer_full:"",      // ₹50,000 – 3 Months with Trainer, full payment
