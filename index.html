@@ -23,6 +23,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 header{position:sticky;top:0;z-index:5;background:#F6F2EA}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
 body{font-variant-numeric:lining-nums}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin:8px 0 0;padding:20px 0 0;list-style:none;border-top:1px solid #DAD2C3}.facts li{flex:1 1 150px;padding:0 16px 8px 0;font-size:14px;line-height:1.45;color:#4E4F57}.facts strong{display:block;font-size:15px;color:#17181C}
+@media(min-width:900px){.contact-info{position:sticky;top:110px}}
 @media (max-width:700px){header{position:static}.nav{padding:12px 16px!important;gap:10px!important}.nav nav{gap:2px 16px!important}.nav a{font-size:14px;padding:8px 0}.nav nav .btn{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -45,16 +48,17 @@ body{font-variant-numeric:lining-nums}
 <div style="flex:1">
 <main class="page" id="page-home" hidden>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 24px">
+<section class="hero" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 72px">
+<div style="display: flex; flex-direction: column; gap: 22px">
 <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(40px, 4.8vw, 60px); line-height: 1.12; ">Get back in the best shape of your life.</h1>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4E4F57; max-width: 520px">A 3-month coaching program built around a busy life: live training with a coach, a diet plan that fits the food you already eat, and progress calls that keep you on track.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
 <a class="btn btn-p" href="#programs">View Programs</a>
 <a class="btn btn-g" href="#contact">Talk to Prashanth</a>
 </div>
+<ul class="facts"><li><strong>3-month programs</strong>With a trainer or self-guided</li><li><strong>3 live sessions a week</strong>Online, in fixed weekly batches</li><li><strong>Diet plan + check-ins</strong>Built around the food you eat</li></ul>
 </div>
-<div style="max-width: 460px; width: 100%; justify-self: end"><img src="img/prashanth-squat.jpg" alt="Prashanth training: a heavy barbell back squat in the gym" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 62%; border-radius: 12px; display: block; background: #ECE6DB"></div>
+<div><img src="img/prashanth-squat.jpg" alt="Prashanth training: a heavy barbell back squat in the gym" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 62%; border-radius: 12px; display: block; background: #ECE6DB"></div>
 </section>
 
 
@@ -108,8 +112,8 @@ body{font-variant-numeric:lining-nums}
 </main>
 <main class="page" id="page-about" hidden>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: start">
-<img src="img/prashanth-coach.jpg" alt="Prashanth, founder and coach of 30 Plus Men Club" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 55%; border-radius: 12px; display: block; background: #ECE6DB">
+<section class="hero" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 56px">
+<img src="img/prashanth-coach.jpg" alt="Prashanth, founder and coach of 30 Plus Men Club" style="width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: center 42%; border-radius: 12px; display: block; background: #ECE6DB">
 <div style="display: flex; flex-direction: column; gap: 20px">
 <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(38px, 4.4vw, 54px); line-height: 1.12">Hi, I’m Prashanth.</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #4E4F57">I started 30 Plus Men Club for one kind of person: the man who was fit once, got busy with work and family, and now wants his energy and shape back without living in a gym.</p>
@@ -230,7 +234,7 @@ body{font-variant-numeric:lining-nums}
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 48px; align-items: start">
 
-<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="contact-info" style="display: flex; flex-direction: column; gap: 20px">
 <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(38px, 4.4vw, 54px); line-height: 1.12">Contact</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4E4F57">Tell us a little about yourself and we’ll call you back to help you pick the right program.</p>
 <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
@@ -246,6 +250,14 @@ body{font-variant-numeric:lining-nums}
 <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B4530B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".5"></circle></svg>
 <div><div style="font-size: 13px; color: #5F6068">Instagram</div><a href="https://instagram.com/prashanth_fq" style="font-weight: 600">@prashanth_fq</a></div>
 </div>
+</div>
+<div style="margin-top: 16px; padding-top: 24px; border-top: 1px solid #DAD2C3">
+<h2 style="margin: 0 0 14px; font-size: 28px; line-height: 1.15">What happens next</h2>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.55; color: #2A2B30">
+<li>Your answers come to us on WhatsApp.</li>
+<li>We call you at the time you picked to talk through your goals, routine and food.</li>
+<li>You choose a program, and we set up your diet plan and workout plan or batch.</li>
+</ol>
 </div>
 </div>
 
