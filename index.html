@@ -27,6 +27,7 @@ body{font-variant-numeric:lining-nums}
 .facts{display:flex;flex-wrap:wrap;gap:0;margin:8px 0 0;padding:20px 0 0;list-style:none;border-top:1px solid #DAD2C3}.facts li{flex:1 1 150px;padding:0 16px 8px 0;font-size:14px;line-height:1.45;color:#4E4F57}.facts strong{display:block;font-size:15px;color:#17181C}
 @media(min-width:900px){.contact-info{position:sticky;top:110px}}
 .sched{grid-template-columns:150px minmax(0,1fr)}@media(max-width:600px){.sched{grid-template-columns:96px minmax(0,1fr);gap:12px!important}}
+.tl{list-style:none;margin:0;padding:36px 32px 32px;background:#FFFFFF;border:1px solid #E4DDD0;border-radius:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}.tl::before{content:'';position:absolute;left:32px;right:32px;top:44px;height:2px;background:#E4DDD0}.tl-step{position:relative;padding-top:30px}.tl-dot{position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:#F5A524;border:4px solid #FFFFFF;box-shadow:0 0 0 2px #F5A524}.tl-when{margin:0 0 6px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:34px;line-height:1.05;color:#B4530B}@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.tl::before{display:none}}@media(max-width:560px){.tl{grid-template-columns:1fr;padding:24px 20px}}
 @media (max-width:700px){header{position:static}.nav{padding:12px 16px!important;gap:10px!important}.nav nav{gap:2px 16px!important}.nav a{font-size:14px;padding:8px 0}.nav nav .btn{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -67,32 +68,34 @@ body{font-variant-numeric:lining-nums}
 
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 8px 24px 72px">
-<div class="hero" style="align-items: start">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-size: 40px; line-height: 1.12">More than workouts</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4E4F57; max-width: 520px">Most of your results come from what you eat and how consistent you are. So every program is built around your diet, with someone checking your progress every single week.</p>
-<a class="btn btn-g" href="#programs" style="align-self: flex-start; margin-top: 6px">See what each program includes</a>
-<img src="img/prashanth-coach.jpg" alt="Prashanth on a consultation call" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 45%; border-radius: 12px; display: block; margin-top: 12px; background: #ECE6DB">
+<div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: 28px">
+<div style="max-width: 640px">
+<h2 style="margin: 0 0 12px; font-size: 46px; line-height: 1.1">More than workouts</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4E4F57">Most of your results come from what you eat and how consistent you are. So every program is built around your diet, with someone checking your progress every single week.</p>
 </div>
-<ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #DAD2C3">
-<li class="sched" style="display: grid; gap: 20px; padding: 20px 0; border-bottom: 1px solid #DAD2C3">
-<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.1; color: #B4530B">Day 1</span>
-<div><strong style="display: block; font-size: 17px; margin-bottom: 4px">Diet consultation</strong><span style="color: #4E4F57; line-height: 1.55">A one-on-one call about your routine, food habits, health and goals, before anything is planned.</span></div>
-</li>
-<li class="sched" style="display: grid; gap: 20px; padding: 20px 0; border-bottom: 1px solid #DAD2C3">
-<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.1; color: #B4530B">Every day</span>
-<div><strong style="display: block; font-size: 17px; margin-bottom: 4px">Your personal diet plan</strong><span style="color: #4E4F57; line-height: 1.55">Meals planned around the food you already eat at home and at work. No crash diets.</span></div>
-</li>
-<li class="sched" style="display: grid; gap: 20px; padding: 20px 0; border-bottom: 1px solid #DAD2C3">
-<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.1; color: #B4530B">3× a week</span>
-<div><strong style="display: block; font-size: 17px; margin-bottom: 4px">Training</strong><span style="color: #4E4F57; line-height: 1.55">Live online sessions with your trainer on the trainer plan, or your own workout plan on the consultation plan.</span></div>
-</li>
-<li class="sched" style="display: grid; gap: 20px; padding: 20px 0; border-bottom: 1px solid #DAD2C3">
-<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.1; color: #B4530B">Every week</span>
-<div><strong style="display: block; font-size: 17px; margin-bottom: 4px">Progress call</strong><span style="color: #4E4F57; line-height: 1.55">We review your weight, food and energy, and adjust your diet and training for the next week.</span></div>
-</li>
-</ol>
+<a class="btn btn-g" href="#programs">See what each program includes</a>
 </div>
+<ol class="tl"><li class="tl-step">
+<span class="tl-dot" aria-hidden="true"></span>
+<p class="tl-when">Day 1</p>
+<h3 style="margin: 0 0 8px; font-size: 26px; line-height: 1.15">Diet consultation</h3>
+<p style="margin: 0; color: #4E4F57; font-size: 16px; line-height: 1.6">A one-on-one call about your routine, food habits, health and goals, before anything is planned.</p>
+</li><li class="tl-step">
+<span class="tl-dot" aria-hidden="true"></span>
+<p class="tl-when">Every day</p>
+<h3 style="margin: 0 0 8px; font-size: 26px; line-height: 1.15">Your personal diet plan</h3>
+<p style="margin: 0; color: #4E4F57; font-size: 16px; line-height: 1.6">Meals planned around the food you already eat at home and at work. No crash diets.</p>
+</li><li class="tl-step">
+<span class="tl-dot" aria-hidden="true"></span>
+<p class="tl-when">3× a week</p>
+<h3 style="margin: 0 0 8px; font-size: 26px; line-height: 1.15">Training</h3>
+<p style="margin: 0; color: #4E4F57; font-size: 16px; line-height: 1.6">Live online sessions with your trainer on the trainer plan, or your own workout plan on the consultation plan.</p>
+</li><li class="tl-step">
+<span class="tl-dot" aria-hidden="true"></span>
+<p class="tl-when">Every week</p>
+<h3 style="margin: 0 0 8px; font-size: 26px; line-height: 1.15">Progress call</h3>
+<p style="margin: 0; color: #4E4F57; font-size: 16px; line-height: 1.6">We review your weight, food and energy, and adjust your diet and training for the next week.</p>
+</li></ol>
 </section>
 <section style="background: #0B0B0C; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px; align-items: center">
