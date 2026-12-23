@@ -5,7 +5,7 @@ out=sys.argv[1] if len(sys.argv)>1 else '/home/claude/site/out'
 import os; os.makedirs(out,exist_ok=True)
 SITE="https://30plusmenclub.in"
 url={"home":"/","about":"/about.html","transformations":"/transformations.html","programs":"/programs.html","pyramid":"/pyramid.html","contact":"/contact.html"}
-ids=["home","about","transformations","programs","pyramid","contact"]
+ids=["home","about","programs","pyramid","contact"]
 file={"home":"./","about":"about.html","transformations":"transformations.html","programs":"programs.html","pyramid":"pyramid.html","contact":"contact.html"}
 fname={"home":"index.html","about":"about.html","transformations":"transformations.html","programs":"programs.html","pyramid":"pyramid.html","contact":"contact.html"}
 m=re.search(r'const seo=\{(.*?)\};',src,re.S)
@@ -32,7 +32,7 @@ for i in ids:
     # router -> old #links redirect + nothing else
     rs=s.index('  const ids=["home"'); re_=s.index('addEventListener("hashchange",show);show();')+len('addEventListener("hashchange",show);show();')
     s=s[:rs]+'''  // old one-page links (#about, #programs…) open the new pages
-  const old={about:"about.html",transformations:"transformations.html",programs:"programs.html",pyramid:"pyramid.html",contact:"contact.html"};
+  const old={about:"about.html",transformations:"./",programs:"programs.html",pyramid:"pyramid.html",contact:"contact.html"};
   const h=location.hash.slice(1);if(old[h]&&!location.pathname.endsWith(old[h]))location.replace(old[h]);'''+s[re_:]
     s=s.replace('else{a.href="#contact";a.removeAttribute("target");}','else{a.href="contact.html";a.removeAttribute("target");}')
     # guard contact-only scripts

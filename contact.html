@@ -6,7 +6,7 @@
 <title>Contact 30 Plus Men Club on WhatsApp</title>
 <meta name="description" content="Message Prashanth on WhatsApp or Telegram about online fitness coaching for men over 30. Get your questions answered before you choose a program.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23D9653B%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20text-anchor%3D%22middle%22%20font-family%3D%22Anton%2CImpact%2Csans-serif%22%20font-size%3D%2232%22%20fill%3D%22%23111%22%3E30%2B%3C/text%3E%3C/svg%3E">
-<meta name="claude:search" content="Website for 30 Plus Men Club, a fitness coaching club for men over 30. Five pages: Home, About, Transformations, Programs and Contact Us, with two 3-month programs (with an online trainer, or diet and workout plan consultation) and an enquiry form. Warm cream background, bold condensed headlines and amber buttons.">
+<meta name="claude:search" content="Website for 30 Plus Men Club, a fitness coaching club for men over 30. Pages: Home, About, Programs, Health Check and Contact Us, with two 3-month programs (with an online trainer, or diet and workout plan consultation) and an enquiry form. Warm cream background, bold condensed headlines and amber buttons.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,800&display=swap">
 <style>
 /* VOICE: confident, plain-spoken coach. IDEA: a men's club membership page. PICTURE: coach photo + before/after photos. COLOUR and TYPE: cream ground, charcoal ink, amber action colour; Anton headlines, Inter body. LAYOUT: one page per menu item, shared header and footer. */
@@ -109,7 +109,6 @@ body{font-variant-numeric:lining-nums}
 <nav id="menu" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
 <a href="./" data-nav="home">Home</a>
 <a href="about.html" data-nav="about">About</a>
-<a href="transformations.html" data-nav="transformations">Transformations</a>
 <a href="programs.html" data-nav="programs">Programs</a>
 <a href="pyramid.html" data-nav="pyramid">Health Check</a>
 <a href="contact.html" data-nav="contact" class="on" aria-current="page">Contact Us</a>
@@ -244,7 +243,7 @@ body{font-variant-numeric:lining-nums}
 <script>
 {
   // old one-page links (#about, #programs…) open the new pages
-  const old={about:"about.html",transformations:"transformations.html",programs:"programs.html",pyramid:"pyramid.html",contact:"contact.html"};
+  const old={about:"about.html",transformations:"./",programs:"programs.html",pyramid:"pyramid.html",contact:"contact.html"};
   const h=location.hash.slice(1);if(old[h]&&!location.pathname.endsWith(old[h]))location.replace(old[h]);
   const tl=document.querySelector(".tl");
   if(tl){
