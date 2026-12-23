@@ -71,7 +71,7 @@ body{font-variant-numeric:lining-nums}
 .pyr-nav button.btn{font-family:inherit;border:0}
 .pyr-nav button.btn-g{background:transparent;border:1.5px solid #ADADA3}
 .pyr-nav button[disabled]{opacity:.45;cursor:not-allowed}
-.pyr-score{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pyr-score{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pyr-score.one{grid-template-columns:1fr}.pyr-score.one b{font-size:64px}
 .pyr-score div{border-radius:12px;padding:18px;text-align:center}
 .pyr-score small{display:block;font-size:13px;font-weight:700;color:#4E4F57}
 .pyr-score b{display:block;font-family:'DM Sans',Inter,sans-serif;font-size:52px;line-height:1.05;font-weight:800}
@@ -205,11 +205,13 @@ body{font-variant-numeric:lining-nums}
   // Men's Health Pyramid (pyramid page only)
   const PYR=document.getElementById("pyr");
   if(PYR){
-    const L=[{"t": "Health Check-ups", "s": "Check-ups", "e": "🩺", "why": ["BP, sugar, cholesterol and fatty liver often have no symptoms in the early stage.", "Knowing your numbers tells you, and your coach, where to start."], "link": "After 30, a yearly check of BP, sugar (HbA1c), cholesterol, liver, thyroid and Vitamin D is worth doing, earlier if it runs in your family.", "do": "If it's been over a year, get a basic blood test done and share the report with your coach and your doctor.", "q": ["When did you last get a full blood test?", ["In the last 6 months", "6–12 months ago", "More than a year ago", "Never"]]}, {"t": "Testosterone & Drive", "s": "Testosterone", "e": "🔋", "why": ["In many men, testosterone slowly drops from the mid-30s onwards.", "Low levels can show up as low drive, tiredness, low mood, belly fat and losing muscle."], "link": "Signs alone can't confirm it. The only way to know is a blood test taken in the morning, usually before 10 am, often repeated once to be sure.", "do": "If you notice several of these signs, ask your doctor for a morning testosterone test. Better sleep, losing belly fat, strength training and less alcohol all support healthy levels. Don't take testosterone or “booster” supplements without a doctor.", "q": ["Which of these do you notice? Tick all that apply.", ["Low sex drive", "Tired even after sleeping", "Low mood or irritability", "Gaining belly fat", "Losing muscle or strength", "Fewer morning erections", "None of these"]], "multi": true}, {"t": "Waist & Belly Fat", "s": "Belly Fat", "e": "📏", "why": ["Fat around the waist matters more for health than your weight on the scale.", "Belly fat usually comes down with food, sleep and steady activity, not crunches."], "link": "For Indian men, a waist over 90 cm (about 35.5 inches) is linked with a higher risk of diabetes, heart problems and lower testosterone.", "do": "Measure your waist at the belly button once a month, and track it along with your weight.", "q": ["What is your waist size (trouser size)?", ["Below 32 inches", "32–34 inches", "35–37 inches", "38–40 inches", "Above 40 inches"]]}, {"t": "Desk Job & Daily Walking", "s": "Walking", "e": "🚶", "why": ["Long sitting hours slow your body down, even if you go to the gym.", "Short walks after meals help keep blood sugar steady."], "link": "Desk jobs and long drives are linked with back pain, neck pain, belly fat and low energy in men over 30.", "do": "Stand up every hour, walk 10 minutes after lunch and dinner, and build up your daily steps slowly.", "q": ["How many hours do you sit on a typical day?", ["Less than 4", "4–6 hours", "6–8 hours", "8–10 hours", "More than 10"]]}, {"t": "Strength & Stamina", "s": "Strength", "e": "🏋️", "why": ["Strength work builds the muscle that keeps your metabolism and testosterone up.", "Stamina comes back with regular training, not with one hard week."], "link": "2 days of strength work a week, plus regular walking, is one of the best things a man over 30 can do for energy, stamina and weight.", "do": "Start with 2 sessions a week: squats, push-ups, rows and planks, with a coach checking your form.", "q": ["Can you climb 3 floors of stairs without getting breathless?", ["Easily", "With some effort", "I get breathless", "I avoid stairs"]]}, {"t": "Alcohol & Smoking", "s": "Habits", "e": "🚭", "why": ["Alcohol adds empty calories, disturbs sleep and raises liver fat.", "Smoking harms blood vessels, lungs, stamina and sperm quality."], "link": "Regular drinking is linked with lower testosterone. Weekend drinking and the snacks with it are a common reason belly fat doesn't move.", "do": "Cut down step by step, plan alcohol-free days, and choose better snacks when you do drink.", "q": ["How often do you drink alcohol or smoke?", ["Never", "Once a month or less", "Every weekend", "Several times a week", "Daily"]]}, {"t": "Planning to Be a Father", "s": "Fatherhood", "e": "👶", "why": ["Sperm takes about 3 months to develop, so your habits now affect sperm health later.", "Weight, smoking, alcohol, heat and stress can all affect sperm quality."], "link": "In about 40–50% of couples who struggle to conceive, a male factor plays a part. It's rarely talked about.", "do": "Start 3 months before trying: healthy weight, no smoking, little or no alcohol, no laptop on the lap. If you've tried for a year (6 months if your partner is over 35), see a doctor about a semen test.", "q": ["Are you and your partner planning a baby?", ["Trying now", "Planning in the next year", "Maybe later", "Not planning"]], "skip": "Not relevant to me right now"}, {"t": "Stress & Mind", "s": "Stress", "e": "🧠", "why": ["Work and family pressure can show up as poor sleep, cravings and low drive.", "A few minutes a day of something that calms you helps more than you'd think."], "link": "Long-term stress raises cortisol, which is linked with belly fat, poor sleep, low energy and lower testosterone.", "do": "10 minutes a day: a walk without the phone, slow breathing, a hobby, or talking to someone you trust.", "q": ["How would you rate your stress on most days?", ["Low", "Moderate", "High", "Very high"]]}, {"t": "Sleep & Recovery", "s": "Sleep", "e": "😴", "why": ["Muscles repair and hormones reset while you sleep.", "Short sleep makes you hungrier, more tired and less patient."], "link": "Most of a man’s daily testosterone is released during sleep. Men who sleep under 6 hours tend to have lower energy and more belly fat.", "do": "Aim for 7–8 hours, a fixed bedtime, and the phone away 30 minutes before sleep.", "q": ["How many hours do you sleep on most nights?", ["Less than 5", "5–6", "6–7", "7–8", "More than 8"]]}];
-    const ST=["I'm already doing this", "I can start this", "I need guidance", "Not possible right now"];
+    const L=[{"t": "Health Check-ups", "s": "Check-ups", "e": "🩺", "q": ["When did you last get a full blood test?", ["In the last 6 months", "6–12 months ago", "More than a year ago", "Never"]], "pts": [10, 7, 3, 0]}, {"t": "Testosterone & Drive", "s": "Testosterone", "e": "🔋", "q": ["Which of these do you notice? Tick all that apply.", ["Low sex drive", "Tired even after sleeping", "Low mood or irritability", "Gaining belly fat", "Losing muscle or strength", "Fewer morning erections", "None of these"]], "multi": true}, {"t": "Waist & Belly Fat", "s": "Belly Fat", "e": "📏", "q": ["What is your waist size (trouser size)?", ["Below 32 inches", "32–34 inches", "35–37 inches", "38–40 inches", "Above 40 inches"]], "pts": [10, 8, 5, 2, 0]}, {"t": "Desk Job & Daily Walking", "s": "Walking", "e": "🚶", "q": ["How many hours do you sit on a typical day?", ["Less than 4", "4–6 hours", "6–8 hours", "8–10 hours", "More than 10"]], "pts": [10, 8, 6, 3, 1]}, {"t": "Strength & Stamina", "s": "Strength", "e": "🏋️", "q": ["Can you climb 3 floors of stairs without getting breathless?", ["Easily", "With some effort", "I get breathless", "I avoid stairs"]], "pts": [10, 6, 2, 0]}, {"t": "Alcohol & Smoking", "s": "Habits", "e": "🚭", "q": ["How often do you drink alcohol or smoke?", ["Never", "Once a month or less", "Every weekend", "Several times a week", "Daily"]], "pts": [10, 8, 4, 2, 0]}, {"t": "Planning to Be a Father", "s": "Fatherhood", "e": "👶", "q": ["Are you and your partner planning a baby?", ["Trying now", "Planning in the next year", "Maybe later", "Not planning"]]}, {"t": "Stress & Mind", "s": "Stress", "e": "🧠", "q": ["How would you rate your stress on most days?", ["Low", "Moderate", "High", "Very high"]], "pts": [10, 7, 3, 0]}, {"t": "Sleep & Recovery", "s": "Sleep", "e": "😴", "q": ["How many hours do you sleep on most nights?", ["Less than 5", "5–6", "6–7", "7–8", "More than 8"]], "pts": [2, 5, 7, 10, 8]}];
     const CAP={"t": "Energy, Drive & Confidence", "e": "⚡", "text": "The top of the pyramid is what most men actually want: more energy, a better drive, and feeling confident again. It rests on every level below it."};
-    const NOW=[10,4,2,0], CAN=[10,10,8,0];
-    const ans=L.map(l=>({q:l.multi?[]:null,s:null}));
+    const ans=L.map(l=>l.multi?[]:null);
+    const done=i=>L[i].multi?ans[i].length>0:ans[i]!==null;
+    const score=i=>{const l=L[i],a=ans[i];if(!done(i))return null;
+      if(l.multi){const none=l.q[1].length-1;return a.includes(none)?10:Math.max(0,10-2*a.length);}
+      return l.pts?l.pts[a]:null;};
     const panel=document.getElementById("pyr-panel"), prog=document.getElementById("pyr-prog");
     let cur=0;
     const cols=["#F4D6C7","#F1CBB8","#EEC0A9","#EAB49A","#E6A88B","#E09C7C","#D9906D","#D1845E","#C77850","#BD6C43"];
@@ -225,59 +227,59 @@ body{font-variant-numeric:lining-nums}
     });
     const cap=document.createElement("button");cap.type="button";cap.className="cap";cap.textContent=CAP.e;cap.setAttribute("aria-label","Top: "+CAP.t);
     cap.addEventListener("click",()=>{cur=-1;render();});PYR.appendChild(cap);
-    const doneCount=()=>ans.filter(a=>a.s!==null).length;
-    const opts=(name,list,val,multi)=>'<div class="pyr-opts">'+list.map((o,k)=>'<label class="pyr-opt"><input type="'+(multi?"checkbox":"radio")+'" name="'+name+'" value="'+k+'"'+((multi?val.includes(k):val===k)?" checked":"")+'><span>'+esc(o)+'</span></label>').join("")+'</div>';
+    const doneCount=()=>L.filter((l,i)=>done(i)).length;
+    const firstOpen=()=>L.findIndex((l,i)=>!done(i));
     function marks(){
-      [...PYR.querySelectorAll(".lv")].forEach((b,i)=>{b.classList.toggle("sel",i===cur);b.classList.toggle("done",ans[i].s!==null);});
+      [...PYR.querySelectorAll(".lv")].forEach((b,i)=>{b.classList.toggle("sel",i===cur);b.classList.toggle("done",done(i));});
       cap.classList.toggle("sel",cur===-1);
-      prog.innerHTML="<b>"+doneCount()+" of "+L.length+"</b> levels answered";
+      prog.innerHTML="<b>"+doneCount()+" of "+L.length+"</b> answered";
     }
     function render(){
       marks();
-      if(cur===-2){return results();}
+      if(cur===-2)return results();
       if(cur===-1){
-        panel.innerHTML='<div><div class="ps">Top of the pyramid</div><h2>'+esc(CAP.t)+'</h2></div><p style="margin:0;font-size:16px;line-height:1.6;color:#2A2B30">'+esc(CAP.text)+'</p>'+
+        panel.innerHTML='<div><div class="ps">Top of the pyramid</div><h2>'+esc(CAP.t)+'</h2></div>'+
           '<div class="pyr-nav"><span></span><button type="button" class="btn btn-p" id="pyr-go">'+(doneCount()===L.length?"See my result":"Start from level 1")+'</button></div>';
-        document.getElementById("pyr-go").onclick=()=>{cur=doneCount()===L.length?-2:ans.findIndex(a=>a.s===null);render();};
+        document.getElementById("pyr-go").onclick=()=>{cur=doneCount()===L.length?-2:firstOpen();render();};
         return;
       }
-      const l=L[cur],a=ans[cur];
+      const l=L[cur];
+      const list=l.q[1].map((o,k)=>'<label class="pyr-opt"><input type="'+(l.multi?"checkbox":"radio")+'" name="pq" value="'+k+'"'+((l.multi?ans[cur].includes(k):ans[cur]===k)?" checked":"")+'><span>'+esc(o)+'</span></label>').join("");
       panel.innerHTML='<div><div class="ps">Level '+(cur+1)+' of '+L.length+'</div><h2>'+esc(l.t)+'</h2></div>'+
-        '<fieldset class="pyr-q"><legend>'+esc(l.q[0])+'</legend>'+opts("pq",l.q[1],a.q,l.multi)+'</fieldset>'+
-        '<fieldset class="pyr-q pyr-st"><legend>Where are you with this today?</legend>'+opts("ps",l.skip?ST.concat([l.skip]):ST,a.s)+'</fieldset>'+
+        '<fieldset class="pyr-q"><legend>'+esc(l.q[0])+'</legend><div class="pyr-opts">'+list+'</div></fieldset>'+
         '<div class="pyr-nav"><button type="button" class="btn btn-g" id="pyr-back"'+(cur===0?" disabled":"")+'>Back</button>'+
-        '<button type="button" class="btn btn-p" id="pyr-next"'+(a.s===null?" disabled":"")+'>'+(cur===L.length-1?"See my result":"Next level")+'</button></div>';
+        '<button type="button" class="btn btn-p" id="pyr-next"'+(done(cur)?"":" disabled")+'>'+(cur===L.length-1?"See my result":"Next")+'</button></div>';
       panel.style.animation="none";panel.offsetHeight;panel.style.animation="";
+      const nxt=document.getElementById("pyr-next");
       panel.querySelectorAll('input[name="pq"]').forEach(r=>r.onchange=()=>{
-        if(!l.multi){a.q=+r.value;return;}
-        const none=l.q[1].length-1, v=+r.value;
-        if(v===none&&r.checked)panel.querySelectorAll('input[name="pq"]').forEach(x=>{if(+x.value!==none)x.checked=false;});
-        else if(r.checked)panel.querySelector('input[name="pq"][value="'+none+'"]').checked=false;
-        a.q=[...panel.querySelectorAll('input[name="pq"]:checked')].map(x=>+x.value);});
-      panel.querySelectorAll('input[name="ps"]').forEach(r=>r.onchange=()=>{a.s=+r.value;document.getElementById("pyr-next").disabled=false;marks();});
+        if(!l.multi)ans[cur]=+r.value;
+        else{const none=l.q[1].length-1,v=+r.value;
+          if(v===none&&r.checked)panel.querySelectorAll('input[name="pq"]').forEach(x=>{if(+x.value!==none)x.checked=false;});
+          else if(r.checked)panel.querySelector('input[name="pq"][value="'+none+'"]').checked=false;
+          ans[cur]=[...panel.querySelectorAll('input[name="pq"]:checked')].map(x=>+x.value);}
+        nxt.disabled=!done(cur);marks();});
       document.getElementById("pyr-back").onclick=()=>{if(cur>0){cur--;render();}};
-      document.getElementById("pyr-next").onclick=()=>{
-        if(a.s===null)return;
-        const nxt=ans.findIndex((x,k)=>k>cur&&x.s===null);
-        cur=nxt>=0?nxt:(doneCount()===L.length?-2:ans.findIndex(x=>x.s===null));
+      nxt.onclick=()=>{
+        if(!done(cur))return;
+        const n=L.findIndex((x,k)=>k>cur&&!done(k));
+        cur=n>=0?n:(doneCount()===L.length?-2:firstOpen());
         render();
         if(innerWidth<900)panel.scrollIntoView({behavior:"smooth",block:"start"});
       };
     }
     function results(){
-      const cnt=ans.filter(a=>a.s<4);
-      const now=Math.round(cnt.reduce((t,a)=>t+NOW[a.s],0)/(cnt.length*10||1)*100), can=Math.round(cnt.reduce((t,a)=>t+CAN[a.s],0)/(cnt.length*10||1)*100);
-      const grp=k=>L.filter((l,i)=>ans[i].s===k).map(l=>l.s);
-      const g=[["Doing well",0],["Ready to start",1],["Need guidance",2],["Not possible right now",3],["Not relevant right now",4]].filter(x=>grp(x[1]).length);
-      const lines=["Hi, I took the Men’s Health Pyramid check on the 30 Plus Men Club website.","My score today: "+now+"%. With support I can reach: "+can+"%."];
-      g.forEach(x=>lines.push(x[0]+": "+grp(x[1]).join(", ")));
-      L.forEach((l,i)=>{const q=ans[i].q;if(l.multi){if(q.length)lines.push("Signs I notice: "+q.map(k=>l.q[1][k]).join(", "));}else if(q!==null)lines.push(l.q[0]+" "+l.q[1][q]);});
+      const sc=L.map((l,i)=>score(i)), used=sc.filter(x=>x!==null);
+      const total=Math.round(used.reduce((t,x)=>t+x,0)/(used.length*10||1)*100);
+      const grp=f=>L.filter((l,i)=>sc[i]!==null&&f(sc[i])).map(l=>l.s);
+      const g=[["Doing well",x=>x>=8],["Can improve",x=>x>=4&&x<8],["Needs attention",x=>x<4]].map(x=>[x[0],grp(x[1])]).filter(x=>x[1].length);
+      const lines=["Hi, I took the Men’s Health Pyramid check on the 30 Plus Men Club website.","My score: "+total+"%."];
+      g.forEach(x=>lines.push(x[0]+": "+x[1].join(", ")));
+      L.forEach((l,i)=>{const a=ans[i];if(l.multi)lines.push(l.q[0].replace(" Tick all that apply.","")+" "+a.map(k=>l.q[1][k]).join(", "));else lines.push(l.q[0]+" "+l.q[1][a]);});
       lines.push("Please guide me on what to do next.");
       const wa="https://wa.me/919888588825?text="+encodeURIComponent(lines.join("\n"));
       panel.innerHTML='<div><div class="ps">Your result</div><h2>Your health pyramid score</h2></div>'+
-        '<div class="pyr-score"><div class="now"><small>Today</small><b>'+now+'%</b></div><div class="can"><small>With the right plan</small><b>'+can+'%</b></div></div>'+
-        '<p style="margin:0;font-size:15px;line-height:1.6;color:#2A2B30">The gap between the two numbers is what a personal diet plan, a training plan and a weekly check-in can help you close.</p>'+
-        '<div class="pyr-groups">'+g.map(x=>'<div><h3>'+x[0]+' ('+grp(x[1]).length+')</h3><p>'+grp(x[1]).map(esc).join(", ")+'</p></div>').join("")+'</div>'+
+        '<div class="pyr-score one"><div class="now"><small>Your score</small><b>'+total+'%</b></div></div>'+
+        '<div class="pyr-groups">'+g.map(x=>'<div><h3>'+x[0]+' ('+x[1].length+')</h3><p>'+x[1].map(esc).join(", ")+'</p></div>').join("")+'</div>'+
         '<a class="pyr-wa" href="'+wa+'" target="_blank" rel="noopener">Send my result on WhatsApp</a>'+
         '<p style="margin:-6px 0 0;font-size:13px;color:#5F6068;text-align:center">Your answers aren’t saved on this website. They only go into the WhatsApp message if you send it.</p>'+
         '<div class="pyr-nav"><button type="button" class="btn btn-g" id="pyr-edit">Change my answers</button><a class="btn btn-p" href="programs.html">See programs</a></div>';
