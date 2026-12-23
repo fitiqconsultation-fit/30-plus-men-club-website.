@@ -3,6 +3,8 @@ import re, json, sys
 src=open('_source/site.html').read()
 out=sys.argv[1] if len(sys.argv)>1 else '/home/claude/site/out'
 import os; os.makedirs(out,exist_ok=True)
+SITE="https://30plusmenclub.in"
+url={"home":"/","about":"/about.html","transformations":"/transformations.html","programs":"/programs.html","contact":"/contact.html"}
 ids=["home","about","transformations","programs","contact"]
 file={"home":"./","about":"about.html","transformations":"transformations.html","programs":"programs.html","contact":"contact.html"}
 fname={"home":"index.html","about":"about.html","transformations":"transformations.html","programs":"programs.html","contact":"contact.html"}
@@ -23,6 +25,7 @@ for i in ids:
     s=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{d}">',s,count=1)
     s=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{t}">',s,count=1)
     s=re.sub(r'<meta property="og:description" content="[^"]*">',f'<meta property="og:description" content="{d}">',s,count=1)
+    s=s.replace('<meta property="og:type" content="website">',f'<link rel="canonical" href="{SITE}{url[i]}">\n<meta property="og:type" content="website">\n<meta property="og:url" content="{SITE}{url[i]}">\n<meta property="og:image" content="{SITE}/img/prashanth-chair.jpg">',1)
     if i!="home": s=re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "FAQPage".*?</script>\n','',s,count=1,flags=re.S)
     for j in ids: s=s.replace(f'href="#{j}"',f'href="{file[j]}"')
     s=re.sub(r'(<a href="[^"]*" data-nav="'+i+'")',r'\1 class="on" aria-current="page"',s)
