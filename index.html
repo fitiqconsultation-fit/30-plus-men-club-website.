@@ -58,14 +58,14 @@ body{font-variant-numeric:lining-nums}
 .pyr-box{padding:14px 16px;border-radius:10px;background:#F0F0EB;font-size:15px;line-height:1.55;color:#2A2B30}
 .pyr-box b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B44F2A;margin-bottom:4px}
 .pyr-q{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.pyr-q legend{font-weight:700;font-size:16px;color:#17181C;margin-bottom:8px;padding:0}
-.pyr-opts{display:flex;flex-wrap:wrap;gap:8px}
-.pyr-opt{position:relative;display:inline-flex;cursor:pointer}
+.pyr-q legend{font-weight:700;font-size:19px;line-height:1.35;color:#17181C;margin-bottom:10px;padding:0}
+.pyr-opts{display:flex;flex-direction:column;gap:8px}
+.pyr-opt{position:relative;display:flex;cursor:pointer}
 .pyr-opt input{position:absolute;opacity:0;pointer-events:none}
-.pyr-opt span{display:inline-block;padding:10px 14px;border:1.5px solid #D7D7CF;border-radius:999px;font-size:14px;font-weight:600;color:#2A2B30;background:#FAFAF7}
-.pyr-opt input:checked+span{background:#17181C;border-color:#17181C;color:#fff}
+.pyr-opt span{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:12px 16px;border:1.5px solid #E4E4DD;border-radius:12px;font-size:16px;font-weight:500;color:#17181C;background:#FFFFFF}.pyr-opt span::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #D9653B;box-sizing:border-box}.pyr-opt input[type=checkbox]+span::before{border-radius:5px}
+.pyr-opt input:checked+span{border-color:#D9653B;background:#FBEDE6}.pyr-opt input:checked+span::before{background:#D9653B;box-shadow:inset 0 0 0 4px #FBEDE6}.pyr-opt input[type=checkbox]:checked+span::before{box-shadow:none;background:#D9653B url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.5%27%3E%3Cpath d=%27M5 12.5l4.5 4.5L19 7.5%27/%3E%3C/svg%3E") center/14px no-repeat}
 .pyr-opt input:focus-visible+span{outline:2px solid #D9653B;outline-offset:2px}
-.pyr-st .pyr-opt span{border-radius:10px}
+
 .pyr-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #E4E4DD;padding-top:16px}
 .pyr-nav .btn{min-height:46px}
 .pyr-nav button.btn{font-family:inherit;border:0}
@@ -381,9 +381,6 @@ body{font-variant-numeric:lining-nums}
       }
       const l=L[cur],a=ans[cur];
       panel.innerHTML='<div><div class="ps">Level '+(cur+1)+' of '+L.length+'</div><h2>'+esc(l.t)+'</h2></div>'+
-        '<ul class="why">'+l.why.map(w=>'<li>'+esc(w)+'</li>').join("")+'</ul>'+
-        '<div class="pyr-box"><b>Why it matters after 30</b>'+esc(l.link)+'</div>'+
-        '<div class="pyr-box"><b>What you can do</b>'+esc(l.do)+'</div>'+
         '<fieldset class="pyr-q"><legend>'+esc(l.q[0])+'</legend>'+opts("pq",l.q[1],a.q,l.multi)+'</fieldset>'+
         '<fieldset class="pyr-q pyr-st"><legend>Where are you with this today?</legend>'+opts("ps",l.skip?ST.concat([l.skip]):ST,a.s)+'</fieldset>'+
         '<div class="pyr-nav"><button type="button" class="btn btn-g" id="pyr-back"'+(cur===0?" disabled":"")+'>Back</button>'+
