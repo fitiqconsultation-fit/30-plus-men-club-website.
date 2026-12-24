@@ -628,7 +628,7 @@ body{font-variant-numeric:lining-nums}
   for(const el of document.querySelectorAll(".tg-only"))el.hidden=!TG_USER;
   const goWa=document.getElementById("go-wa"),goTg=document.getElementById("go-tg");
   goWa.addEventListener("click",()=>{goWa.href="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(chatText());});
-  const tgLink=t=>"https://t.me/"+TG_USER+"?text="+encodeURIComponent(t);
+  const tgLink=t=>"https://telegram.me/"+TG_USER+"?text="+encodeURIComponent(t); // telegram.me = same as t.me, often not blocked when t.me is
   // Open the Telegram app directly (tg://), so it works even where the t.me website is blocked; fall back to t.me if no app opens.
   const tgApp=TG_USER.startsWith("+")?"tg://resolve?phone="+TG_USER.slice(1):"tg://resolve?domain="+TG_USER;
   const openTg=(e,t,a)=>{e.preventDefault();try{navigator.clipboard.writeText(t).then(()=>{const n=document.getElementById("tg-note");if(n)n.hidden=false;},()=>{});}catch(x){}
