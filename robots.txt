@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /_source/
 
-Sitemap: https://30plusmenclub.in/sitemap.xml
+Sitemap: https://30-plus-men-club-website-zeta.vercel.app/sitemap.xml

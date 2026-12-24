@@ -3,7 +3,7 @@ import re, json, sys
 src=open('_source/site.html').read()
 out=sys.argv[1] if len(sys.argv)>1 else '/home/claude/site/out'
 import os; os.makedirs(out,exist_ok=True)
-SITE="https://30plusmenclub.in"
+SITE="https://30-plus-men-club-website-zeta.vercel.app"
 url={"home":"/","about":"/about.html","transformations":"/transformations.html","programs":"/programs.html","pyramid":"/pyramid.html","contact":"/contact.html"}
 ids=["home","about","programs","pyramid","contact"]
 file={"home":"./","about":"about.html","transformations":"transformations.html","programs":"programs.html","pyramid":"pyramid.html","contact":"contact.html"}
