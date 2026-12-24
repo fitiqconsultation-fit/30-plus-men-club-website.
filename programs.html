@@ -83,6 +83,7 @@ body{font-variant-numeric:lining-nums}
 .pyr-groups p{margin:0;font-size:14px;color:#4E4F57;line-height:1.5}
 .pyr-wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:10px;background:#1FA855;color:#fff!important;font-weight:700;font-size:16px;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.pyr .lv,.pyr .cap,.pyr-panel{animation:none}}
+#tg-miss{position:fixed;inset:0;z-index:50;background:rgba(23,24,28,.55);display:grid;place-items:center;padding:20px}#tg-miss[hidden]{display:none}.tgm-box{background:#fff;border-radius:16px;max-width:380px;width:100%;padding:24px;display:flex;flex-direction:column;gap:10px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}.tgm-box h3{margin:0;font-size:20px}.tgm-box p{margin:0 0 6px;color:#4E4F57;font-size:15px;line-height:1.5}.tgm-wa,.tgm-get{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;color:#fff!important;font-weight:700;text-decoration:none}.tgm-wa{background:#1FA855}.tgm-get{background:#229ED9}.tgm-web{font-size:14px;color:#4E4F57!important;padding:6px}.tgm-x{border:0;background:none;font:inherit;font-size:14px;color:#5F6068;cursor:pointer;padding:6px}
 .chip{position:relative;display:inline-flex;cursor:pointer}.chip input{position:absolute;opacity:0;pointer-events:none}.chip span{display:inline-block;padding:10px 14px;border:1.5px solid #D7D7CF;border-radius:999px;font-size:14px;font-weight:600;color:#2A2B30;background:#FAFAF7;line-height:1.2}.chip input:checked+span{background:#17181C;border-color:#17181C;color:#FFFFFF}.chip input:focus-visible+span{outline:2px solid #B44F2A;outline-offset:2px}
 .chatbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:10px;color:#FFFFFF!important;font-weight:700;font-size:16px;text-decoration:none}.chatbtn:hover{filter:brightness(1.05)}.tg-only[hidden]{display:none!important}
 .chat-fab{border:none;cursor:pointer;font-family:inherit}.chat-menu{position:fixed;right:20px;bottom:88px;z-index:21;display:flex;flex-direction:column;gap:8px}.chat-menu[hidden]{display:none}.chat-menu a{display:flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:24px;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
@@ -298,11 +299,26 @@ body{font-variant-numeric:lining-nums}
   const goWa=document.getElementById("go-wa"),goTg=document.getElementById("go-tg");
   goWa&&goWa.addEventListener("click",()=>{goWa.href="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(chatText());});
   const tgLink=t=>"https://telegram.me/"+TG_USER+"?text="+encodeURIComponent(t); // telegram.me = same as t.me, often not blocked when t.me is
+  // No Telegram app opened: offer to install it, or chat on WhatsApp instead
+  const tgMissing=t=>{
+    let d=document.getElementById("tg-miss");
+    if(!d){d=document.createElement("div");d.id="tg-miss";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","tg-miss-h");
+      d.innerHTML='<div class="tgm-box"><h3 id="tg-miss-h">Telegram app not found</h3><p>It looks like Telegram isn’t installed on this device. Install it, or chat with us on WhatsApp instead.</p>'+
+        '<a class="tgm-wa" id="tgm-wa" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="tgm-get" id="tgm-get" target="_blank" rel="noopener">Get Telegram</a>'+
+        '<a class="tgm-web" id="tgm-web" target="_blank" rel="noopener">Open Telegram in the browser</a><button type="button" class="tgm-x" id="tgm-x">Close</button></div>';
+      document.body.appendChild(d);
+      d.addEventListener("click",e=>{if(e.target===d||e.target.id==="tgm-x")d.hidden=true;});
+      addEventListener("keydown",e=>{if(e.key==="Escape")d.hidden=true;});}
+    const ua=navigator.userAgent;
+    document.getElementById("tgm-get").href=/Android/i.test(ua)?"https://play.google.com/store/apps/details?id=org.telegram.messenger":/iPhone|iPad|iPod/i.test(ua)?"https://apps.apple.com/app/telegram-messenger/id686449807":"https://desktop.telegram.org/";
+    document.getElementById("tgm-wa").href="https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(t);
+    document.getElementById("tgm-web").href=tgLink(t);
+    d.hidden=false;document.getElementById("tgm-wa").focus();};
   // Open the Telegram app directly (tg://), so it works even where the t.me website is blocked; fall back to t.me if no app opens.
   const tgApp=TG_USER.startsWith("+")?"tg://resolve?phone="+TG_USER.slice(1):"tg://resolve?domain="+TG_USER;
   const openTg=(e,t,a)=>{e.preventDefault();try{navigator.clipboard.writeText(t).then(()=>{const n=document.getElementById("tg-note");if(n)n.hidden=false;},()=>{});}catch(x){}
     let left=false;const off=()=>{left=true;};addEventListener("blur",off,{once:true});document.addEventListener("visibilitychange",off,{once:true});
-    location.href=tgApp;setTimeout(()=>{if(!left&&!document.hidden)location.href=tgLink(t);},1600);};
+    location.href=tgApp;setTimeout(()=>{if(!left&&!document.hidden)tgMissing(t);},1600);};
   goTg&&goTg.addEventListener("click",e=>{const t=chatText();goTg.href=tgLink(t);openTg(e,t,goTg);});
   const fabTg=document.getElementById("fab-tg");
   if(TG_USER){const ft="Hi, I'd like to know more about 30 Plus Men Club.";fabTg.href=tgLink(ft);fabTg.addEventListener("click",e=>openTg(e,ft,fabTg));}
